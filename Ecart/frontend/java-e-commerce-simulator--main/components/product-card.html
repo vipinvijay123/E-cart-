@@ -1,0 +1,80 @@
+<!--
+  PRODUCT CARD COMPONENT
+  Server includes this template for each product in the PRODUCTS_LOOP
+  
+  Expected data shape:
+  {
+    "id": 123,
+    "name": "Wireless Headphones",
+    "price": 149.99,
+    "img": "/media/p-123.jpg",
+    "shortDesc": "Up to 30h battery",
+    "category": "Electronics",
+    "stock": 12
+  }
+-->
+
+<article class="product-card">
+  <img src="{{PRODUCT_IMAGE}}" alt="{{PRODUCT_NAME}}" class="product-image" onerror="this.src='https://via.placeholder.com/300x200?text=No+Image'">
+  <div class="product-body">
+    <p class="product-category">{{PRODUCT_CATEGORY}}</p>
+    <h3 class="product-name">{{PRODUCT_NAME}}</h3>
+    <p class="product-description">{{PRODUCT_SHORT_DESC}}</p>
+    <div class="product-footer">
+      <div>
+        <div class="product-price">${{PRODUCT_PRICE}}</div>
+        <p class="product-stock" id="stock-{{PRODUCT_ID}}">
+          {{PRODUCT_STOCK}} in stock
+        </p>
+      </div>
+    </div>
+  </div>
+  <!-- Add to cart button -->
+  <div style="padding: var(--space-lg); border-top: 1px solid var(--color-border);">
+    <input type="hidden" name="product_id" value="{{PRODUCT_ID}}">
+    <div class="form-group">
+      <label for="qty-{{PRODUCT_ID}}">Quantity:</label>
+      <input
+        type="number"
+        id="qty-{{PRODUCT_ID}}"
+        name="quantity"
+        value="1"
+        min="1"
+        max="{{PRODUCT_STOCK}}"
+        required
+        class="quantity-input"
+      >
+    </div>
+    <button type="button" class="btn btn--primary add-to-cart-btn" style="width: 100%;" data-product-id="{{PRODUCT_ID}}">Add to Cart</button>
+  </div>
+
+  <script>
+    // Add to cart functionality
+    document.querySelectorAll('.add-to-cart-btn').forEach(btn => {
+      btn.addEventListener('click', async function() {
+        const productId = this.getAttribute('data-product-id');
+        const quantity = document.getElementById('qty-' + productId).value;
+
+        try {
+          const response = await fetch('/api/cart', {
+            method: 'POST',
+            headers: {
+              'Content-Type': 'application/json'
+            },
+            body: JSON.stringify({ productId: parseInt(productId), quantity: parseInt(quantity) })
+          });
+
+          const result = await response.json();
+          if (response.ok) {
+            alert('Added to cart!');
+            // Update cart count if available
+          } else {
+            alert('Error: ' + result.error);
+          }
+        } catch (error) {
+          alert('Error adding to cart: ' + error.message);
+        }
+      });
+    });
+  </script>
+</article>

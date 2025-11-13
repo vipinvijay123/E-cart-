@@ -1,0 +1,16 @@
+E-COMMERCE INVOICE
+SDG 12: Responsible Consumption and Production
+==============================================
+
+Order ID: 2
+Date: 2025-10-22 10:30:20
+
+Items:
+----------------------------------------------
+Organic Rice                   x1  ?60.99
+----------------------------------------------
+Total Amount: ?60.99
+Payment Method: Cash on Delivery
+
+Thank you for shopping responsibly!
+Remember: Reduce, Reuse, Recycle

@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin - Products - Ecart</title>
+  <link rel="stylesheet" href="styles/styles.css">
+</head>
+<body class="theme-aurora">
+  <header>
+    <div class="container">
+      <div class="header-container">
+        <a href="/" class="logo">⚡ Ecart Admin</a>
+        <nav>
+          <ul>
+            <li><a href="/admin/dashboard">Dashboard</a></li>
+            <li><a href="/admin/products">Products</a></li>
+            <li><a href="/admin/orders">Orders</a></li>
+          </ul>
+        </nav>
+        <div class="header-icons">
+          <a href="/admin/settings" class="icon-btn">⚙️</a>
+          <a href="/logout" class="icon-btn">🚪</a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container py-2xl">
+    <div class="admin-header">
+      <h1>Product Management</h1>
+      <a href="/admin/products/new" class="btn btn--primary">+ Add Product</a>
+    </div>
+
+    <!-- Products Table -->
+    <!-- ADMIN_PRODUCTS_LOOP: loop over products array
+         each product: {id, name, price, category, stock}
+    -->
+    <table class="admin-table">
+      <thead>
+        <tr>
+          <th>Product ID</th>
+          <th>Name</th>
+          <th>Category</th>
+          <th>Price</th>
+          <th>Stock</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        {{ADMIN_PRODUCTS_LOOP}}
+      </tbody>
+    </table>
+    <!-- End ADMIN_PRODUCTS_LOOP -->
+
+    <!-- Pagination (optional) -->
+    <div style="display: flex; justify-content: center; gap: var(--space-md); margin-top: var(--space-2xl);">
+      <button class="btn btn--ghost" aria-label="Previous page">← Prev</button>
+      <span style="padding: var(--space-md);">Page {{PAGE_NUMBER}}</span>
+      <button class="btn btn--ghost" aria-label="Next page">Next →</button>
+    </div>
+  </main>
+
+  <footer>
+    <div class="container">
+      <div class="footer-bottom">
+        <p>&copy; 2025 Ecart Admin. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
+
+<!--
+  ADMIN PRODUCT ROW TEMPLATE (rendered for each product in ADMIN_PRODUCTS_LOOP):
+  
+  Expected product structure:
+  {
+    "id": 123,
+    "name": "Wireless Headphones",
+    "category": "Electronics",
+    "price": 149.99,
+    "stock": 12
+  }
+  
+  HTML snippet to include in loop:
+  
+  <tr>
+    <td>{{PRODUCT_ID}}</td>
+    <td>{{PRODUCT_NAME}}</td>
+    <td>{{PRODUCT_CATEGORY}}</td>
+    <td>${{PRODUCT_PRICE}}</td>
+    <td>{{PRODUCT_STOCK}}</td>
+    <td>
+      <div class="admin-actions">
+        <a href="/admin/products/{{PRODUCT_ID}}/edit" class="btn btn--secondary btn--small">Edit</a>
+        <form method="POST" action="/admin/products/{{PRODUCT_ID}}/delete" style="display: inline;">
+          <!-- comment: use hidden _method field to simulate DELETE if backend expects it -->
+          <!-- <input type="hidden" name="_method" value="DELETE"> -->
+          <button type="submit" class="btn btn--ghost btn--small" onclick="return confirm('Delete this product?')">Delete</button>
+        </form>
+      </div>
+    </td>
+  </tr>
+-->

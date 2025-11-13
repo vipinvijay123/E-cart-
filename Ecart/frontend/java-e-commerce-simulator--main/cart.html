@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Shopping Cart - Ecart</title>
+  <link rel="stylesheet" href="styles/styles.css">
+</head>
+<body class="theme-aurora">
+  <header>
+    <div class="container">
+      <div class="header-container">
+        <a href="/" class="logo">⚡ Ecart</a>
+        <nav>
+          <ul>
+            <li><a href="/">Home</a></li>
+            <li><a href="/products">Shop</a></li>
+            <li><a href="#">About</a></li>
+            <li><a href="#">Contact</a></li>
+          </ul>
+        </nav>
+        <div class="header-icons">
+          <button class="icon-btn">🔍</button>
+          <a href="/profile" class="icon-btn">👤</a>
+          <a href="/cart" class="icon-btn">🛒</a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container py-2xl">
+    <h1 style="margin-bottom: var(--space-2xl);">Your Cart</h1>
+
+    <div style="display: grid; grid-template-columns: 2fr 1fr; gap: var(--space-2xl);">
+      <!-- Cart Items -->
+      <div id="cart-items">
+        <!-- Cart items will be loaded here -->
+
+        <!-- Empty Cart Message (shown if no items) -->
+        <div id="empty-cart" style="display: none; text-align: center; padding: var(--space-3xl) var(--space-md);">
+          <p style="font-size: var(--font-size-lg); color: var(--color-text-muted); margin-bottom: var(--space-lg);">Your cart is empty</p>
+          <a href="/" class="btn btn--primary">Continue Shopping</a>
+        </div>
+      </div>
+
+      <!-- Order Summary -->
+      <div>
+        <div class="totals-section">
+          <h3 style="margin-bottom: var(--space-lg);">Order Summary</h3>
+          
+          <div class="total-row">
+            <span>Subtotal:</span>
+            <span id="cart-subtotal">₹0.00</span>
+          </div>
+
+          <div class="total-row">
+            <span>Shipping:</span>
+            <span>$0.00</span>
+          </div>
+
+          <div class="total-row">
+            <span>Tax:</span>
+            <span>$0.00</span>
+          </div>
+
+          <div class="total-row final">
+            <span>Total:</span>
+            <span id="cart-total">₹0.00</span>
+          </div>
+
+          <form method="GET" action="/checkout" style="margin-top: var(--space-lg);">
+            <button type="submit" class="btn btn--primary btn--large" style="width: 100%;">
+              Proceed to Checkout
+            </button>
+          </form>
+
+          <a href="/" class="btn btn--ghost" style="width: 100%; margin-top: var(--space-md); justify-content: center;">
+            Continue Shopping
+          </a>
+        </div>
+
+        <!-- Promo Code (optional) -->
+        <div class="card" style="margin-top: var(--space-lg);">
+          <h4>Have a promo code?</h4>
+          <form method="POST" action="/cart/apply-promo" style="gap: var(--space-md);">
+            <input 
+              type="text" 
+              name="promo_code" 
+              placeholder="Enter code"
+              aria-label="Promo code"
+            >
+            <button type="submit" class="btn btn--secondary" style="width: 100%;">Apply</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <div class="container">
+      <div class="footer-content">
+        <div class="footer-section">
+          <h3>About Ecart</h3>
+          <p class="muted">Your trusted online store.</p>
+        </div>
+        <div class="footer-section">
+          <h3>Quick Links</h3>
+          <ul>
+            <li><a href="/">Home</a></li>
+            <li><a href="/products">Shop</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2025 Ecart. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Load cart items from API
+    async function loadCart() {
+      try {
+        const response = await fetch('/api/cart');
+        const cartData = await response.json();
+        const cartItemsDiv = document.getElementById('cart-items');
+        const emptyCartDiv = document.getElementById('empty-cart');
+
+        if (cartData.items && cartData.items.length > 0) {
+          emptyCartDiv.style.display = 'none';
+          cartData.items.forEach(item => {
+            const cartItem = document.createElement('article');
+            cartItem.className = 'cart-item';
+            cartItem.innerHTML = `
+              <img src="/media/p-${item.id}.jpg" alt="${item.name}" class="cart-item-image" onerror="this.src='/media/default.jpg'">
+              <div class="cart-item-details">
+                <h3 class="cart-item-name">${item.name}</h3>
+                <p class="cart-item-price">$${item.price.toFixed(2)} each</p>
+                <form method="POST" action="/api/cart" style="display: flex; gap: var(--space-md); align-items: center;" onsubmit="updateCart(event, ${item.id})">
+                  <input type="hidden" name="productId" value="${item.id}">
+                  <label>Qty:</label>
+                  <input type="number" name="quantity" value="${item.quantity}" min="1" class="quantity-input">
+                  <button type="submit" class="btn btn--small">Update</button>
+                </form>
+              </div>
+              <div class="cart-item-actions">
+                <form method="POST" action="/api/cart" onsubmit="removeFromCart(event, ${item.id})">
+                  <input type="hidden" name="productId" value="${item.id}">
+                  <button type="submit" class="btn btn--ghost btn--small">Remove</button>
+                </form>
+              </div>
+            `;
+            cartItemsDiv.appendChild(cartItem);
+          });
+        } else {
+          emptyCartDiv.style.display = 'block';
+        }
+
+        // Update totals
+        document.getElementById('cart-subtotal').textContent = `$${cartData.total.toFixed(2)}`;
+        document.getElementById('cart-total').textContent = `$${cartData.total.toFixed(2)}`;
+      } catch (error) {
+        console.error('Error loading cart:', error);
+        document.getElementById('cart-items').innerHTML = '<p>Error loading cart. Please try again later.</p>';
+      }
+    }
+
+    async function updateCart(event, productId) {
+      event.preventDefault();
+      const form = event.target;
+      const formData = new FormData(form);
+      const data = {
+        productId: parseInt(formData.get('productId')),
+        quantity: parseInt(formData.get('quantity'))
+      };
+
+      try {
+        const response = await fetch('/api/cart', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(data)
+        });
+        const result = await response.json();
+        if (response.ok) {
+          location.reload(); // Reload to show updated cart
+        } else {
+          alert('Error: ' + result.error);
+        }
+      } catch (error) {
+        console.error('Error updating cart:', error);
+        alert('Error updating cart. Please try again.');
+      }
+    }
+
+    async function removeFromCart(event, productId) {
+      event.preventDefault();
+
+      try {
+        const response = await fetch(`/api/cart?productId=${productId}`, {
+          method: 'DELETE'
+        });
+        const result = await response.json();
+        if (response.ok) {
+          location.reload(); // Reload to show updated cart
+        } else {
+          alert('Error: ' + result.error);
+        }
+      } catch (error) {
+        console.error('Error removing from cart:', error);
+        alert('Error removing from cart. Please try again.');
+      }
+    }
+
+    // Load cart when page loads
+    loadCart();
+  </script>
+</body>
+</html>
+
+<!-- 
+  CART ITEM TEMPLATE (rendered for each item in CART_ITEMS_LOOP):
+  
+  Expected cart item structure:
+  {
+    "product": { "id": 123, "name": "Headphones", "price": 149.99, "img": "/img.jpg" },
+    "qty": 2,
+    "subtotal": 299.98
+  }
+  
+  HTML snippet to include in loop:
+  
+  <article class="cart-item">
+    <img src="{{ITEM_IMAGE}}" alt="{{ITEM_NAME}}" class="cart-item-image">
+    <div class="cart-item-details">
+      <h3 class="cart-item-name">{{ITEM_NAME}}</h3>
+      <p class="cart-item-price">${{ITEM_PRICE}} each</p>
+      <form method="POST" action="/cart/update" style="display: flex; gap: var(--space-md); align-items: center;">
+        <input type="hidden" name="product_id" value="{{ITEM_PRODUCT_ID}}">
+        <label>Qty:</label>
+        <input type="number" name="quantity" value="{{ITEM_QTY}}" min="1" class="quantity-input">
+        <button type="submit" class="btn btn--small">Update</button>
+      </form>
+    </div>
+    <div class="cart-item-actions">
+      <form method="POST" action="/cart/remove">
+        <input type="hidden" name="product_id" value="{{ITEM_PRODUCT_ID}}">
+        <button type="submit" class="btn btn--ghost btn--small">Remove</button>
+      </form>
+    </div>
+  </article>
+-->

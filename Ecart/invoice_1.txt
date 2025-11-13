@@ -1,0 +1,17 @@
+E-COMMERCE INVOICE
+SDG 12: Responsible Consumption and Production
+==============================================
+
+Order ID: 1
+Date: 2025-10-15 13:56:54
+
+Items:
+----------------------------------------------
+Whole Wheat Bread              x3  ?360.00
+Fresh Milk                     x2  ?102.00
+----------------------------------------------
+Total Amount: ?462.00
+Payment Method: Cash on Delivery
+
+Thank you for shopping responsibly!
+Remember: Reduce, Reuse, Recycle

@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Create Account - Ecart</title>
+  <link rel="stylesheet" href="styles/styles.css">
+</head>
+<body class="theme-aurora">
+  <header>
+    <div class="container">
+      <div class="header-container">
+        <a href="/" class="logo">⚡ Ecart</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container" style="display: flex; justify-content: center; align-items: center; min-height: 60vh; padding: var(--space-2xl) 0;">
+    <div class="card" style="max-width: 450px; width: 100%;">
+      <h1 style="text-align: center; margin-bottom: var(--space-lg);">Create Your Account</h1>
+      <p style="text-align: center; color: var(--color-text-muted); margin-bottom: var(--space-2xl);">
+        Join Ecart to shop premium products
+      </p>
+
+      <!-- form action: POST /auth/register (expects name, email, password, password_confirm) -->
+      <form method="POST" action="/auth/register">
+        <div class="form-group">
+          <label for="name">Full Name</label>
+          <input 
+            type="text" 
+            id="name" 
+            name="name" 
+            placeholder="John Doe"
+            required
+          >
+        </div>
+
+        <div class="form-group">
+          <label for="email">Email Address</label>
+          <input 
+            type="email" 
+            id="email" 
+            name="email" 
+            placeholder="your@email.com"
+            required
+          >
+        </div>
+
+        <div class="form-group">
+          <label for="password">Password</label>
+          <input 
+            type="password" 
+            id="password" 
+            name="password" 
+            placeholder="••••••••"
+            minlength="8"
+            required
+          >
+          <p class="muted" style="font-size: var(--font-size-sm);">At least 8 characters</p>
+        </div>
+
+        <div class="form-group">
+          <label for="confirm-password">Confirm Password</label>
+          <input 
+            type="password" 
+            id="confirm-password" 
+            name="password_confirm" 
+            placeholder="••••••••"
+            minlength="8"
+            required
+          >
+        </div>
+
+        <div class="form-checkbox">
+          <input type="checkbox" id="terms" name="agree_terms" value="true" required>
+          <label for="terms" style="margin: 0; text-transform: none; font-weight: normal; letter-spacing: normal;">
+            I agree to the <a href="#">Terms of Service</a>
+          </label>
+        </div>
+
+        <!-- Validation error message placeholder -->
+        {{REGISTER_ERROR_MESSAGE}}
+        <!-- 
+          If validation fails, render one of:
+          <div class="form-error" style="margin-bottom: var(--space-md);">Email already registered</div>
+          <div class="form-error" style="margin-bottom: var(--space-md);">Passwords do not match</div>
+        -->
+
+        <button type="submit" class="btn btn--primary btn--large" style="width: 100%; margin-top: var(--space-lg);">
+          Create Account
+        </button>
+      </form>
+
+      <hr style="border: 1px solid var(--color-border); margin: var(--space-lg) 0;">
+
+      <p style="text-align: center; color: var(--color-text-muted); margin-bottom: var(--space-lg);">
+        Already have an account?
+      </p>
+
+      <a href="/login" class="btn btn--ghost btn--large" style="width: 100%; justify-content: center;">
+        Sign In
+      </a>
+    </div>
+  </main>
+
+  <footer style="margin-top: var(--space-3xl);">
+    <div class="container">
+      <div class="footer-bottom" style="border: none;">
+        <p>&copy; 2025 Ecart. <a href="/privacy">Privacy</a> | <a href="/terms">Terms</a></p>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

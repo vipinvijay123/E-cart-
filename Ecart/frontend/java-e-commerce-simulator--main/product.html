@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{{PRODUCT_NAME}} - Ecart</title>
+  <link rel="stylesheet" href="styles/styles.css">
+</head>
+<body class="theme-aurora">
+  <header>
+    <div class="container">
+      <div class="header-container">
+        <a href="/" class="logo">⚡ Ecart</a>
+        <nav>
+          <ul>
+            <li><a href="/">Home</a></li>
+            <li><a href="/products">Shop</a></li>
+            <li><a href="#">About</a></li>
+            <li><a href="#">Contact</a></li>
+          </ul>
+        </nav>
+        <div class="header-icons">
+          <button class="icon-btn">🔍</button>
+          <a href="/profile" class="icon-btn">👤</a>
+          <a href="/cart" class="icon-btn">🛒</a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container py-2xl">
+    <!--
+      PRODUCT DETAIL page
+      Expected product data shape:
+      {
+        "id": 123,
+        "name": "Wireless Headphones Pro",
+        "price": 149.99,
+        "description": "Premium noise-cancelling headphones...",
+        "images": ["/img1.jpg", "/img2.jpg", "/img3.jpg"],
+        "sku": "SKU123456",
+        "stock": 12,
+        "category": "Electronics"
+      }
+    -->
+    
+    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-2xl); margin-bottom: var(--space-3xl);">
+      <!-- Product Images Section -->
+      <div>
+        <!-- Main Image -->
+        <figure style="margin-bottom: var(--space-lg);">
+          <img 
+            id="main-image"
+            src="{{PRODUCT_MAIN_IMAGE}}" 
+            alt="{{PRODUCT_NAME}}"
+            style="width: 100%; height: auto; border-radius: var(--radius-xl); box-shadow: var(--shadow-lg);"
+          >
+        </figure>
+        
+        <!-- Thumbnail Gallery (no-JS fallback: links to anchor IDs) -->
+        <!-- PRODUCT_IMAGES_LOOP: loop over images array -->
+        <div style="display: flex; gap: var(--space-md); flex-wrap: wrap;">
+          {{PRODUCT_IMAGES_LOOP}}
+        </div>
+        <!-- End PRODUCT_IMAGES_LOOP -->
+      </div>
+
+      <!-- Product Details Section -->
+      <div>
+        <p class="muted" style="text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: var(--space-sm);">{{PRODUCT_CATEGORY}}</p>
+        <h1 style="margin-bottom: var(--space-md);">{{PRODUCT_NAME}}</h1>
+        
+        <!-- Price & Stock -->
+        <div style="margin-bottom: var(--space-lg);">
+          <div style="font-size: var(--font-size-3xl); font-weight: 700; color: var(--color-primary); margin-bottom: var(--space-sm);">
+            ${{PRODUCT_PRICE}}
+          </div>
+          <div id="stock-badge" style="margin-bottom: var(--space-md);">
+            {{PRODUCT_STOCK_BADGE}}
+            <!-- 
+              Stock Badge HTML: either one of:
+              <span class="stock-badge in-stock">In Stock</span>
+              <span class="stock-badge low-stock">Low Stock ({{PRODUCT_STOCK}} left)</span>
+              <span class="stock-badge out-of-stock">Out of Stock</span>
+            -->
+          </div>
+          <p class="muted">SKU: {{PRODUCT_SKU}}</p>
+        </div>
+
+        <!-- Product Description -->
+        <div style="margin-bottom: var(--space-2xl); line-height: var(--line-height-normal);">
+          <h3 style="font-size: var(--font-size-lg); margin-bottom: var(--space-md);">Description</h3>
+          <p>{{PRODUCT_DESCRIPTION}}</p>
+        </div>
+
+        <!-- Add to Cart Form -->
+        <form method="POST" action="/cart/add" style="margin-bottom: var(--space-2xl);">
+          <input type="hidden" name="product_id" value="{{PRODUCT_ID}}">
+          <div class="form-group">
+            <label for="quantity">Quantity:</label>
+            <input 
+              type="number" 
+              id="quantity" 
+              name="quantity" 
+              value="1" 
+              min="1" 
+              max="{{PRODUCT_STOCK}}"
+              required
+              class="quantity-input"
+            >
+          </div>
+          <button type="submit" class="btn btn--primary btn--large" style="width: 100%;">
+            Add to Cart
+          </button>
+        </form>
+
+        <!-- Product Meta -->
+        <div class="card" style="background-color: var(--color-surface); border: 1px solid var(--color-border);">
+          <div class="row">
+            <div class="col-md-2">
+              <p class="muted">Free Shipping</p>
+              <p style="font-weight: 600;">On orders over $50</p>
+            </div>
+            <div class="col-md-2">
+              <p class="muted">30-Day Returns</p>
+              <p style="font-weight: 600;">Easy returns</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Related Products Section -->
+    <section>
+      <h2 style="margin-bottom: var(--space-lg);">Related Products</h2>
+      <!-- RELATED_PRODUCTS_LOOP: loop over related products -->
+      <div class="products-grid">
+        {{RELATED_PRODUCTS_LOOP}}
+      </div>
+      <!-- End RELATED_PRODUCTS_LOOP -->
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <div class="footer-content">
+        <div class="footer-section">
+          <h3>About Ecart</h3>
+          <p class="muted">Your trusted destination for quality electronics and groceries.</p>
+        </div>
+        <div class="footer-section">
+          <h3>Quick Links</h3>
+          <ul>
+            <li><a href="/">Home</a></li>
+            <li><a href="/products">Shop</a></li>
+            <li><a href="/cart">Cart</a></li>
+          </ul>
+        </div>
+        <div class="footer-section">
+          <h3>Support</h3>
+          <ul>
+            <li><a href="#">Help</a></li>
+            <li><a href="#">Contact</a></li>
+            <li><a href="#">Returns</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2025 Ecart. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

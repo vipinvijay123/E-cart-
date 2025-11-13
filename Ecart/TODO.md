@@ -1,0 +1,15 @@
+- [x] Update Cart.java to support session-based carts (HashMap<String, Cart>)
+- [x] Modify src/Main.java to start HttpServer instead of console menu
+- [x] Create src/handlers/ProductsHandler.java for /api/products endpoint
+- [x] Create src/handlers/CartHandler.java for /api/cart endpoints (GET, POST, DELETE)
+- [x] Create src/handlers/PaymentHandler.java for /api/payment endpoint
+- [x] Create src/handlers/OrdersHandler.java for /api/orders endpoint
+- [x] Create src/handlers/StaticFileHandler.java for serving frontend files
+- [x] Compile and run the server
+- [x] Test frontend integration (server running, static files served, API endpoints responding)
+- [ ] Fix DELETE /api/cart?productId=X to parse query params correctly
+- [ ] Add extra charge (e.g., $50) for Cash on Delivery in PaymentHandler
+- [ ] Add GET /api/orders for order history viewing
+- [ ] Update frontend checkout.html to hide card fields for COD
+- [ ] Update frontend product-card.html to display product images
+- [ ] Test full functionality: products with images, add/remove cart, payments with COD extra, order history
